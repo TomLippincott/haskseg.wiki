@@ -35,7 +35,21 @@ Counts: "a"=2, "b"=5
 Params: alpha=0.1, generateProb=0.6, uniformCharProb=0.5
 ```
 
-First, we update the counts: we're sampling in the middle of current "aa" morphs for sites 3 and 6, so subtract 2 from "aa".  For site 0, where there's an existing boundary, we subtract 2 from "a" (left and right sides).  Our global hyper-parameters are printed here for reference.  "generateProb" and "uniformCharProb" control the length of morphs as described in the Goldwater paper: an n-length morph has probability "((uniformCharProb * generateProb) ^ n) * (1.0 - generateProb)".
+First, we update the counts: we're sampling in the middle of current "aa" morphs for sites 3 and 6, so subtract 2 from "aa".  For site 0, where there's an existing boundary, we subtract 2 from "a" (left and right sides).  Our global hyper-parameters are printed here for reference.  "generateProb" and "uniformCharProb" control the length of morphs as described in the Goldwater paper: an n-length morph has probability "((uniformCharProb * generateProb) ^ n) * (1.0 - generateProb)", so with the hyper-params, 
+```
+mu("a") = ((0.5 * 0.6) ^ 1) * 0.4 =
+mu("aa") = ((0.5 * 0.6) ^ 2) * 0.4 = 
+```
+
+The posterior probability of the words given the counts is:
+
+```
+P(w) = (alpha * mu(w) + count(w)) / (alpha + count(*))
+P("a") = ((0.1 * mu("a")) + 2) / (0.1 + 7)
+p("aa") = (0.1 * mu("aa") + 0) / (0.1 + 7)
+```
+
+Since there are three sites, we can set 0/3, 1/2, 2/1, or 3/0 sites to positive/negative, and there are 1, 3, 3, and 1 possible configurations, respectively.  
 
 ```
 Distribution: [0.00000025, 0.00011736, 0.01858770, 0.98129469]
