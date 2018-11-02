@@ -1,3 +1,5 @@
+*Note: the color-coded parts, and lines starting with ">", are direct output from the program, while other code blocks are me writing out equations by hand*
+
 The toy data is loaded, a 13-length sequence of a's and b's.  A sampling iteration begins, where one iteration involves repeatedly choosing a yet-unsampled pivot and sampling the associated sites, until all sites have been visited.
 
 ```
